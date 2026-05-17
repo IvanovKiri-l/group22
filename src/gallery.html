@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Фотогалерея группы 22 Техникума информационных технологий">
+    <meta name="keywords" content="галерея, фото, группа 22, студенты">
+    <title>EduGroup 22 - Галерея</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <div class="header-content">
+        <a href="index.html" class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>EduGroup 22</span>
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+        <nav id="mainNav">
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                <li><a href="schedule.html"><i class="fas fa-calendar-alt"></i> Расписание</a></li>
+                <li><a href="announcements.html"><i class="fas fa-bullhorn"></i> Объявления</a></li>
+                <li><a href="gallery.html" class="active"><i class="fas fa-images"></i> Галерея</a></li>
+                <li><a href="materials.html"><i class="fas fa-book"></i> Материалы</a></li>
+                <li>
+                    <div class="user-info" id="userInfo">
+                        <div class="user-avatar" id="userAvatar">А</div>
+                        <div class="user-details">
+                            <span class="user-name" id="userName"></span>
+                            <span class="user-role" id="userRole"></span>
+                        </div>
+                        <button class="logout-btn" id="logoutBtn">Выйти</button>
+                    </div>
+                    <button class="auth-btn" id="authBtn">
+                        <i class="fas fa-sign-in-alt"></i> Войти
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="section-header">
+        <i class="fas fa-images"></i>
+        <h1>Фотогалерея группы</h1>
+    </div>
+
+    <div class="admin-controls" id="galleryControls">
+        <h3><i class="fas fa-upload"></i> Добавить фото</h3>
+        <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
+            <input type="file" id="photoUpload" accept="image/*" style="display: none;">
+            <button class="btn btn-success" onclick="document.getElementById('photoUpload').click()">
+                <i class="fas fa-cloud-upload-alt"></i> Загрузить фото
+            </button>
+            <input type="text" id="photoTitle" class="form-control" placeholder="Название" style="flex: 1;">
+            <input type="text" id="photoDescription" class="form-control" placeholder="Описание" style="flex: 2;">
+            <button class="btn btn-primary" onclick="addGalleryItem()">
+                <i class="fas fa-plus"></i> Добавить
+            </button>
+        </div>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid"></div>
+</main>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>О портале</h3>
+            <p>Внутренний портал для студентов группы 22.</p>
+        </div>
+        <div class="footer-section">
+            <h3>Быстрые ссылки</h3>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="schedule.html">Расписание</a></li>
+                <li><a href="announcements.html">Объявления</a></li>
+                <li><a href="gallery.html">Галерея</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Контакты</h3>
+            <p>Email: p41-group@edu.ru</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-vk"></i></a>
+                <a href="#"><i class="fab fa-telegram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>&copy; 2025 EduGroup Portal - Группа 22</p>
+    </div>
+</footer>
+
+<div class="modal" id="authModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modalTitle">Вход в систему</h2>
+            <button class="close-btn" id="closeModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="role-selector">
+                <label class="role-option selected">
+                    <input type="radio" name="role" value="student" checked> Студент
+                </label>
+                <label class="role-option">
+                    <input type="radio" name="role" value="assistant"> Зам. старосты
+                </label>
+                <label class="role-option">
+                    <input type="radio" name="role" value="leader"> Староста
+                </label>
+                <label class="role-option">
+                    <input type="radio" name="role" value="curator"> Куратор
+                </label>
+            </div>
+            <form id="authForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" class="form-control" placeholder="Введите ваш email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <input type="password" id="password" class="form-control" placeholder="Введите ваш пароль" required>
+                </div>
+                <div class="form-group" id="confirmPasswordGroup" style="display: none;">
+                    <label for="confirmPassword">Подтвердите пароль</label>
+                    <input type="password" id="confirmPassword" class="form-control" placeholder="Повторите пароль">
+                </div>
+                <div class="form-group" id="fullNameGroup" style="display: none;">
+                    <label for="fullName">ФИО</label>
+                    <input type="text" id="fullName" class="form-control" placeholder="Введите ваше полное имя">
+                </div>
+                <button type="submit" class="btn btn-success" style="width: 100%;">
+                    <span id="submitButtonText">Войти</span>
+                </button>
+                <div class="form-footer" style="display: flex; justify-content: space-between; margin-top: 1rem;">
+                    <a href="#" id="toggleForm">Зарегистрироваться</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+    function addGalleryItem() {
+        const title = document.getElementById('photoTitle')?.value;
+        const description = document.getElementById('photoDescription')?.value;
+
+        if (!title) {
+            showNotification('Пожалуйста, введите название', 'error');
+            return;
+        }
+
+        const gallery = JSON.parse(localStorage.getItem('gallery') || '[]');
+        const newItem = {
+            id: Date.now(),
+            title: title,
+            description: description || '',
+            imageUrl: null
+        };
+
+        gallery.push(newItem);
+        localStorage.setItem('gallery', JSON.stringify(gallery));
+
+        document.getElementById('photoTitle').value = '';
+        document.getElementById('photoDescription').value = '';
+
+        loadGallery();
+        showNotification('Фото добавлено в галерею');
+    }
+
+    document.getElementById('photoUpload')?.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const title = document.getElementById('photoTitle').value || 'Новое фото';
+                const description = document.getElementById('photoDescription').value || '';
+
+                const gallery = JSON.parse(localStorage.getItem('gallery') || '[]');
+                const newItem = {
+                    id: Date.now(),
+                    title: title,
+                    description: description,
+                    imageUrl: event.target.result
+                };
+
+                gallery.push(newItem);
+                localStorage.setItem('gallery', JSON.stringify(gallery));
+
+                document.getElementById('photoTitle').value = '';
+                document.getElementById('photoDescription').value = '';
+                document.getElementById('photoUpload').value = '';
+
+                loadGallery();
+                showNotification('Фото успешно загружено');
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
+</body>
+</html>

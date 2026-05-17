@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Официальный портал группы 22 Техникума информационных технологий. Расписание, объявления, учебные материалы и галерея.">
+    <meta name="keywords" content="техникум, группа 22, студенты, расписание, обучение">
+    <meta name="author" content="EduGroup 22">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="EduGroup 22 - Портал группы">
+    <meta property="og:description" content="Официальный портал для студентов группы 22">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/images/og-image.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+
+    <title>EduGroup 22 - Главная</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <div class="header-content">
+        <a href="index.html" class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>EduGroup 22</span>
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+        <nav id="mainNav">
+            <ul>
+                <li><a href="index.html" class="active"><i class="fas fa-home"></i> Главная</a></li>
+                <li><a href="schedule.html"><i class="fas fa-calendar-alt"></i> Расписание</a></li>
+                <li><a href="announcements.html"><i class="fas fa-bullhorn"></i> Объявления</a></li>
+                <li><a href="gallery.html"><i class="fas fa-images"></i> Галерея</a></li>
+                <li><a href="materials.html"><i class="fas fa-book"></i> Материалы</a></li>
+                <li>
+                    <div class="user-info" id="userInfo">
+                        <div class="user-avatar" id="userAvatar">А</div>
+                        <div class="user-details">
+                            <span class="user-name" id="userName">Артем</span>
+                            <span class="user-role" id="userRole"></span>
+                        </div>
+                        <button class="logout-btn" id="logoutBtn">Выйти</button>
+                    </div>
+                    <button class="auth-btn" id="authBtn">
+                        <i class="fas fa-sign-in-alt"></i> Войти
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Добро пожаловать на портал группы 22</h1>
+            <p>Здесь вы найдёте всё необходимое для учёбы: расписание, объявления, учебные материалы и многое другое</p>
+            <div class="hero-buttons">
+                <a href="schedule.html" class="btn"><i class="fas fa-calendar-day"></i> Посмотреть расписание</a>
+                <a href="gallery.html" class="btn btn-outline"><i class="fas fa-images"></i> Перейти в галерею</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="quick-nav">
+        <div class="nav-card" onclick="scrollToSection('schedule')">
+            <i class="fas fa-calendar-alt"></i>
+            <h3>Расписание</h3>
+            <p>Актуальное расписание занятий и изменений</p>
+        </div>
+        <div class="nav-card" onclick="location.href='announcements.html'">
+            <i class="fas fa-bullhorn"></i>
+            <h3>Объявления</h3>
+            <p>Важные новости и уведомления для группы</p>
+        </div>
+        <div class="nav-card" onclick="location.href='gallery.html'">
+            <i class="fas fa-images"></i>
+            <h3>Галерея</h3>
+            <p>Фотографии и моменты из жизни группы</p>
+        </div>
+        <div class="nav-card" onclick="location.href='materials.html'">
+            <i class="fas fa-book"></i>
+            <h3>Материалы</h3>
+            <p>Учебные материалы и полезные ресурсы</p>
+        </div>
+    </div>
+
+    <section id="schedule" class="content-section">
+        <div class="section-header">
+            <i class="fas fa-calendar-alt"></i>
+            <h2>Расписание на сегодня</h2>
+        </div>
+        <div class="card">
+            <p id="currentDate" style="margin-bottom: 1rem; color: var(--text-gray);"></p>
+            <table class="schedule-table">
+                <thead>
+                <tr>
+                    <th>Время</th>
+                    <th>Предмет</th>
+                    <th>Аудитория</th>
+                    <th>Преподаватель</th>
+                </tr>
+                </thead>
+                <tbody id="scheduleBody"></tbody>
+            </table>
+            <div style="margin-top: 1rem;">
+                <a href="schedule.html" class="btn btn-outline">Всё расписание →</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="announcements" class="content-section">
+        <div class="section-header">
+            <i class="fas fa-bullhorn"></i>
+            <h2>Последние объявления</h2>
+        </div>
+        <div class="card">
+            <div class="announcements-list" id="announcementsList"></div>
+            <div style="margin-top: 1rem;">
+                <a href="announcements.html" class="btn btn-outline">Все объявления →</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="materials" class="content-section">
+        <div class="section-header">
+            <i class="fas fa-book"></i>
+            <h2>Учебные материалы</h2>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-link"></i> Полезные ссылки</h3>
+                    <i class="fas fa-external-link-alt"></i>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                    <a href="#" class="btn btn-outline" style="justify-content: space-between;">
+                        <span><i class="fas fa-book"></i> Электронная библиотека</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#" class="btn btn-outline" style="justify-content: space-between;">
+                        <span><i class="fas fa-graduation-cap"></i> Сайт техникума</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#" class="btn btn-outline" style="justify-content: space-between;">
+                        <span><i class="fas fa-tasks"></i> Moodle</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#" class="btn btn-outline" style="justify-content: space-between;">
+                        <span><i class="fab fa-telegram"></i> Чат в Telegram</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-users"></i> Наша группа</h3>
+                    <i class="fas fa-user-friends"></i>
+                </div>
+                <p><strong>Группа 22</strong><br>
+                    Специальность: "Бурение нефтяных и газовых скважин"<br>
+                    Куратор: Татьяна Сергеевна</p>
+                <p><strong>Староста:</strong> Авязов Артем<br>
+                    <strong>Заместитель:</strong> Лозовский Дмитрий</p>
+                <a href="#" class="btn" style="margin-top: 1rem;"><i class="fas fa-id-card"></i> Контакты группы</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>О портале</h3>
+            <p>Внутренний портал для студентов группы 22. Здесь вы найдёте всю актуальную информацию для учёбы и общения.</p>
+        </div>
+        <div class="footer-section">
+            <h3>Быстрые ссылки</h3>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="schedule.html">Расписание</a></li>
+                <li><a href="announcements.html">Объявления</a></li>
+                <li><a href="gallery.html">Галерея</a></li>
+                <li><a href="materials.html">Материалы</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Контакты</h3>
+            <p>ГАПОУ НГРТ</p>
+            <p>г. Оренбург ул. Гагарина 45</p>
+            <p>Email: p41-group@edu.ru</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-vk"></i></a>
+                <a href="#"><i class="fab fa-telegram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>&copy; 2025 EduGroup Portal - Группа 22. Все права защищены.</p>
+    </div>
+</footer>
+
+<!-- Auth Modal -->
+<div class="modal" id="authModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modalTitle">Вход в систему</h2>
+            <button class="close-btn" id="closeModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="role-selector" id="roleSelector">
+                <label class="role-option selected">
+                    <input type="radio" name="role" value="student" checked> Студент
+                </label>
+                <label class="role-option">
+                    <input type="radio" name="role" value="assistant"> Зам. старосты
+                </label>
+                <label class="role-option">
+                    <input type="radio" name="role" value="leader"> Староста
+                </label>
+                <label class="role-option">
+                    <input type="radio" name="role" value="curator"> Куратор
+                </label>
+            </div>
+            <form id="authForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" class="form-control" placeholder="Введите ваш email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <input type="password" id="password" class="form-control" placeholder="Введите ваш пароль" required>
+                </div>
+                <div class="form-group" id="confirmPasswordGroup" style="display: none;">
+                    <label for="confirmPassword">Подтвердите пароль</label>
+                    <input type="password" id="confirmPassword" class="form-control" placeholder="Повторите пароль">
+                </div>
+                <div class="form-group" id="fullNameGroup" style="display: none;">
+                    <label for="fullName">ФИО</label>
+                    <input type="text" id="fullName" class="form-control" placeholder="Введите ваше полное имя">
+                </div>
+                <button type="submit" class="btn btn-success" style="width: 100%;">
+                    <span id="submitButtonText">Войти</span>
+                </button>
+                <div class="form-footer" style="display: flex; justify-content: space-between; margin-top: 1rem;">
+                    <a href="#" id="toggleForm">Зарегистрироваться</a>
+                    <a href="#" id="forgotPassword">Забыли пароль?</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
